@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import Swal from 'sweetalert2';
+import API from "../api";
 import withReactContent from 'sweetalert2-react-content';
 import 'animate.css';
 import "../styles/Index.css";
@@ -37,7 +37,7 @@ const ApplyPage = () => {
             const token = localStorage.getItem('token');
 
             // 2. Send the POST request with Authorization Headers
-            const response = await axios.post('http://localhost:5000/api/auth/apply', {
+            const response = await API.post('/api/auth/apply', {
                 ...formData,
                 role: jobInfo.jobTitle,
                 company: jobInfo.company,

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import API from '../api';
 import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import withReactContent from 'sweetalert2-react-content';
@@ -28,7 +28,7 @@ const Register = () => {
     if (error) return;
 
     try {
-      await axios.post('http://localhost:5000/api/auth/register', {
+      await API.post('/api/auth/register', {
         name: formData.username,
         email: formData.email,
         password: formData.password,

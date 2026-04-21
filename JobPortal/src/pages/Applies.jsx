@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import axios from 'axios';
 import 'animate.css';
 import '../styles/Index.css';
+import API from "../api";
 
 const Applies = () => {
   const [applicationHistory, setApplicationHistory] = useState([]);
@@ -14,7 +14,7 @@ const Applies = () => {
         const token = localStorage.getItem('token');
         
         // 2. Pass the token in the headers
-        const response = await axios.get('http://localhost:5000/api/auth/my-applies', {
+        const response = await API.get('/api/auth/my-applies', {
           headers: {
             Authorization: `Bearer ${token}`
           }
