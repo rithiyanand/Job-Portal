@@ -1,0 +1,1981 @@
+/* ROOT VARIABLES */
+:root {
+    --primary-color: #242424;
+    --btn-green: #28a745;
+    --btn-blue: #4e73df;
+    --footer-bg: #222222;
+    --footer-text: #999999;
+    --transition: all 0.3s ease-in-out;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* NAVBAR - UPDATED MATCH */
+.navbar { padding: 20px 0 !important; }
+.navbar-brand { font-size: 1.5rem !important; font-weight: 800 !important; color: #000 !important; }
+
+.nav-link {
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    color: #444 !important;
+    margin: 0 18px !important;
+    padding: 8px 0 !important;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: ''; position: absolute; width: 0; height: 2px;
+    bottom: 0; left: 0; background-color: var(--btn-blue); transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active { color: var(--btn-blue) !important; }
+.nav-link:hover::after, .nav-link.active::after { width: 100% !important; }
+
+/* BUTTONS - WHITE TEXT FIX */
+.btn-post, .btn-want, .btn-search-main {
+    border-radius: 4px !important;
+    padding: 10px 28px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    border: none !important;
+    transition: var(--transition) !important;
+}
+
+.btn-post { background-color: var(--btn-blue) !important; }
+.btn-want { background-color: var(--btn-green) !important; }
+
+.btn-post:hover, .btn-want:hover, .btn-post.active, .btn-want.active {
+    color: #ffffff !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    filter: brightness(1.1);
+}
+
+.btn-post::after, .btn-want::after { display: none !important; }
+
+/* HERO SECTION */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1974&auto=format&fit=crop') center/cover;
+    height: 90vh; display: flex; align-items: center; color: white;
+}
+.hero-section h1 { font-size: 5rem; font-weight: 900; }
+
+.tab-btn {
+    border: none; padding: 15px 30px; font-weight: 600; font-size: 1.1rem;
+    border-radius: 8px 8px 0 0; transition: var(--transition); cursor: pointer;
+}
+.tab-btn.active { background: white; color: #333; }
+.tab-btn.inactive { background: var(--btn-blue); color: white; }
+
+/* FEATURE & STATS */
+.feature-icon-box { font-size: 3rem; color: #2f89fc; margin-bottom: 20px; }
+.stats-overlay {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1350&q=80') center/cover fixed;
+    padding: 100px 0; color: white;
+}
+.stat-val { font-size: 2.8rem; font-weight: 800; display: block; }
+
+/* FOOTER */
+.main-footer { background-color: var(--footer-bg); color: var(--footer-text); padding: 80px 0 40px; }
+.footer-heading { color: #fff; font-weight: 700; margin-bottom: 30px; }
+.footer-links-list { list-style: none; padding: 0; }
+.footer-links-list a { color: var(--footer-text); text-decoration: none; transition: var(--transition); }
+.footer-links-list a:hover { color: #fff; padding-left: 8px; }
+
+.social-circle {
+    display: inline-flex; width: 40px; height: 40px; background: rgba(255,255,255,0.08);
+    color: #fff; border-radius: 50%; align-items: center; justify-content: center; margin-right: 10px; transition: var(--transition);
+}
+.social-circle:hover { background: var(--btn-blue); transform: translateY(-3px); }
+
+.contact-info i { color: #fff; width: 20px; }
+.copyright-text { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 60px; padding-top: 30px; }
+/* ==========================================================================
+   COMPANIES SPECIFIC STYLES
+   ========================================================================== */
+
+.company-section {
+    padding: 80px 0;
+    background-color: #f8f9fd;
+}
+
+/* MNC Card Base */
+.mnc-card {
+    background: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Decorative Background element on hover */
+.mnc-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(78,115,223,0.03) 0%, transparent 70%);
+    transition: 0.5s;
+    opacity: 0;
+    z-index: -1;
+}
+
+.mnc-card:hover::before {
+    opacity: 1;
+}
+
+/* Hover Animation */
+.mnc-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(78,115,223,0.15);
+}
+
+/* Company Logo Circle */
+.mnc-logo {
+    width: 90px;
+    height: 90px;
+    background: #f0f4ff;
+    color: var(--btn-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 25px;
+    transition: 0.4s;
+}
+
+.mnc-card:hover .mnc-logo {
+    background: var(--btn-blue);
+    color: #fff;
+    transform: rotateY(360deg);
+}
+
+/* Role Badges */
+.role-group {
+    margin: 25px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.role-pill {
+    background: #f1f3f9;
+    color: #666;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.role-pill:hover {
+    background: #fff;
+    border-color: var(--btn-blue);
+    color: var(--btn-blue);
+    transform: scale(1.05);
+}
+
+/* View Button */
+.btn-view-jobs {
+    margin-top: 15px;
+    color: var(--btn-blue);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-block;
+}
+
+.btn-view-jobs i {
+    transition: 0.3s;
+}
+
+.btn-view-jobs:hover i {
+    transform: translateX(5px);
+}
+
+
+
+.profile-section {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+.profile-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.profile-img-container {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 20px;
+    border: 5px solid #f0f4ff;
+    transition: 0.3s;
+}
+
+.dash-stat-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid var(--btn-blue);
+    transition: 0.3s;
+}
+
+.dash-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+    font-size: 1.5rem;
+    color: var(--btn-blue);
+    margin-bottom: 10px;
+}
+
+.info-label {
+    font-weight: 700;
+    color: #242424;
+    width: 150px;
+    display: inline-block;
+}
+
+.skill-badge {
+    background: #eef2ff;
+    color: #4e73df;
+    padding: 5px 15px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-right: 5px;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+/* MODAL / POPUP STYLES */
+.modal-content {
+    animation: zoomIn 0.3s ease;
+}
+
+.form-control-lg {
+    font-size: 1rem;
+    padding: 12px;
+}
+
+.form-control:focus {
+    background-color: #fff !important;
+    box-shadow: 0 0 0 2px var(--btn-blue) !important;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+/* WantAJob.css */
+.job-search-header {
+    background: #1a1a1a;
+    padding: 100px 0;
+    color: white;
+}
+
+.job-search-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
+
+.job-search-wrapper {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.search-col {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.search-icon {
+    color: #888;
+    margin-right: 15px;
+}
+
+/* Force Blue Search Button */
+.btn-search-main {
+    background-color: #007bff !important; /* Update to your --btn-blue value */
+    color: white !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    padding: 15px;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-search-main:hover {
+    background-color: #007bff !important;
+    color: white !important;
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.job-list-row {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.job-list-row:hover {
+    transform: translateX(10px);
+    border-color: #007bff;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.job-logo-bg {
+    width: 75px;
+    height: 75px;
+    background: #f8fafc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f1f1f1;
+}
+
+.job-item-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #222;
+}
+
+.job-item-meta {
+    font-size: 1.1rem;
+    color: #777;
+}
+
+.job-type-pill {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-apply-now {
+    background-color: #007bff;
+    color: white !important;
+    font-weight: 700;
+    padding: 12px 40px !important;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-apply-now:hover {
+    background-color: #007bff !important;
+    color: white !important;
+    filter: brightness(1.1);
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .job-list-row {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px !important;
+    }
+    .job-logo-bg { margin: 0 auto 20px auto !important; }
+    .btn-apply-now { width: 100%; }
+    .job-search-header h1 { font-size: 2.5rem; }
+}
+
+/* Header and Background */
+.job-search-header {
+    background: #1a1a1a;
+    padding: 100px 0;
+    color: white;
+}
+
+.job-search-header h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
+
+/* The White Search Container */
+.job-search-wrapper {
+    background: white;
+    border-radius: 10px;
+}
+
+/* Remove blue glow from inputs */
+.job-search-wrapper .form-control:focus {
+    box-shadow: none;
+    background-color: transparent;
+}
+
+/* Vertical divider between inputs on desktop */
+@media (min-width: 768px) {
+    .border-divider {
+        border-right: 1px solid #eee !important;
+    }
+}
+
+.btn-search-main {
+    background-color: #007bff !important;
+    border-radius: 6px;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.btn-search-main:hover {
+    background-color: #0056b3 !important;
+    transform: translateY(-2px);
+}
+
+/* Job Cards Styling */
+.job-list-row {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    transition: 0.3s ease;
+}
+
+.job-list-row:hover {
+    transform: translateX(10px);
+    border-color: #007bff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.job-logo-bg {
+    width: 70px;
+    height: 70px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.job-item-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.job-item-meta {
+    color: #6c757d;
+}
+
+.job-type-pill {
+    background: #e7f1ff;
+    color: #007bff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* FIXED APPLY BUTTON STYLES */
+.btn-apply-now {
+    background-color: #007bff !important;
+    color: white !important;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 35px !important;
+    font-weight: 700;
+    transition: 0.3s ease;
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.btn-apply-now:hover {
+    background-color: #0056b3 !important;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+    .job-list-row {
+        text-align: center;
+    }
+    .job-logo-bg {
+        margin: 0 auto 15px auto !important;
+    }
+    .btn-apply-now {
+        width: 100%;
+    }
+}
+
+/* POSTAJOB SECTION  */
+
+.post-job-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+    color: white;
+}
+
+.main-content-area {
+    padding: 80px 0;
+}
+
+.custom-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+    border-color: #007bff;
+    outline: none;
+}
+
+.job-form-box strong {
+    color: #198754; /* Success green for prices */
+    font-size: 1.2rem;
+}
+
+.contact-sidebar {
+    position: sticky;
+    top: 100px;
+}
+
+.btn-post-job {
+    background-color: #007bff;
+    border: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-post-job:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+@media (max-width: 991px) {
+    .contact-sidebar {
+        position: static;
+        margin-top: 30px;
+    }
+}
+
+
+/* JOBPAGE  */
+
+
+.view-more-btn {
+  background-color: var(--btn-blue);
+  color: #fff;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.view-more-btn:hover {
+  background-color: #2e59d9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+.suggestion-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  z-index: 9999;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #eee;   /* 👈 optional but nice */
+}
+
+.suggestion-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: #333;              /* 🔥 FIX TEXT COLOR */
+  font-weight: 500;
+}
+
+.suggestion-item:hover {
+  background-color: #f1f1f1;
+  color: #000;              /* 🔥 DARK ON HOVER */
+}
+
+.suggestion-item {
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.suggestion-item:hover {
+  background-color: #f1f1f1;
+}
+
+/* 🔥 MODERN SEARCH BAR FIX */
+
+.modern-search-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 50px;
+  max-width: 900px;
+  margin: 30px auto 0;
+}
+
+/* INPUT WRAPPER */
+.search-input-wrapper {
+  flex: 2;
+  position: relative;
+}
+
+/* INPUT */
+.search-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 12px 45px;
+  border-radius: 30px;
+  background: #f5f5f5;
+  font-size: 16px;
+}
+
+/* ICON */
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+/* SELECT */
+.search-select {
+  border: none;
+  background: #f5f5f5;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* LOCATION */
+.search-location {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 10px 15px;
+  border-radius: 20px;
+}
+
+.search-location input {
+  border: none;
+  outline: none;
+  background: transparent;
+  margin-left: 5px;
+}
+
+/* BUTTON */
+.search-btn {
+  background: #4e73df;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.search-btn:hover {
+  background: #2e59d9;
+}
+
+/* SUGGESTION BOX */
+.suggestion-box {
+  position: absolute;
+  top: 110%;
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* SUGGESTION ITEM */
+.suggestion-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: #333;
+}
+
+.suggestion-item:hover {
+  background: #f1f1f1;
+}
+
+/* JOBS PAGE STYLES */
+.jobs-page {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.jobs-title {
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -1px;
+}
+
+/* Search Bar Styling */
+.jobs-search {
+    border: 2px solid #eee;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.jobs-search:focus {
+    border-color: var(--btn-blue);
+    box-shadow: 0 4px 20px rgba(78, 115, 223, 0.2);
+    outline: none;
+}
+
+/* Job Card Styling */
+.job-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition);
+    margin-bottom: 20px;
+}
+
+.job-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.job-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f0f2f5;
+}
+
+.job-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.job-meta {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+/* Buttons and Badges */
+.job-btn {
+    background-color: var(--btn-blue);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.job-btn:hover {
+    background-color: #3752a1;
+    transform: scale(1.05);
+}
+
+.badge-type {
+    background-color: #e8f0fe;
+    color: var(--btn-blue);
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* --- LAZY LOADING / SKELETON EFFECT --- */
+.skeleton {
+    background: #eee;
+    background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+    border-radius: 5px;
+    background-size: 200% 100%;
+    animation: 1.5s shine linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+.skeleton-card {
+    height: 120px;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+
+/* --- SEARCH BOX FIX --- */
+.search-container-fixed {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon-fixed {
+    position: absolute;
+    left: 20px;
+    color: #888;
+    font-size: 1.1rem;
+    z-index: 5;
+}
+
+.jobs-search-input-fixed {
+    width: 100%;
+    height: 55px;
+    padding: 10px 20px 10px 55px !important; /* Huge left padding to clear the icon */
+    border-radius: 30px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.jobs-search-input-fixed:focus {
+    outline: none;
+    border-color: #4e73df;
+    box-shadow: 0 4px 20px rgba(78, 115, 223, 0.15);
+}
+
+/* --- JOB CARDS & BUTTONS --- */
+.job-card-item {
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #f0f0f0;
+    transition: transform 0.3s ease;
+}
+
+.job-card-item:hover {
+    transform: translateY(-5px);
+}
+
+.job-logo-box {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.apply-now-btn {
+    background-color: #4e73df !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 30px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.apply-now-btn:hover {
+    background-color: #2e59d9 !important;
+    box-shadow: 0 5px 15px rgba(78, 115, 223, 0.3);
+}
+
+.job-type-badge {
+    background: #f0f3ff;
+    color: #4e73df;
+    padding: 5px 15px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* --- SKELETON ANIMATION --- */
+.skeleton-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.skeleton {
+    background: #eee;
+    background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+    background-size: 200% 100%;
+    animation: 1.5s shine linear infinite;
+    border-radius: 8px;
+}
+
+.skeleton-avatar { width: 65px; height: 65px; margin-right: 20px; }
+.skeleton-text { height: 15px; width: 100%; margin-bottom: 10px; }
+.skeleton-text.short { width: 40%; height: 20px; }
+
+@keyframes shine { to { background-position-x: -200%; } }
+
+
+/* POST A JOB PAGE STYLES */
+.post-job-wrapper {
+    background: #f8faff;
+    min-height: 100vh;
+}
+
+.post-job-card {
+    background: #ffffff;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05) !important;
+}
+
+.custom-input {
+    border: 2px solid #f0f0f0;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.custom-input:focus {
+    border-color: var(--btn-blue);
+    box-shadow: 0 0 10px rgba(78, 115, 223, 0.1);
+    outline: none;
+}
+
+.btn-post-job {
+    background-color: var(--btn-blue);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-post-job:hover {
+    background-color: #3752a1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(78, 115, 223, 0.2);
+}
+
+/* Radio button styling */
+.form-check-input:checked {
+    background-color: var(--btn-blue);
+    border-color: var(--btn-blue);
+}
+
+.form-label {
+    color: var(--primary-color);
+}
+
+
+:root {
+    --primary-color: #242424;
+    --btn-green: #28a745;
+    --btn-blue: #4e73df;
+    --footer-bg: #222222;
+    --footer-text: #999999;
+    --transition: all 0.3s ease-in-out;
+}
+
+.post-job-section {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background-color: #f8f9fc; /* Light background to make the dark elements pop */
+}
+
+.job-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 700px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--btn-blue);
+    /* Entry Animation */
+    animation: slideIn 0.6s ease-out both;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.job-card h2 {
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+/* Staggered animation delays for fields */
+.input-group:nth-child(2) { animation-delay: 0.1s; }
+.input-group:nth-child(3) { animation-delay: 0.2s; }
+.input-group:nth-child(4) { animation-delay: 0.3s; }
+.input-group:nth-child(5) { animation-delay: 0.4s; }
+
+.input-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.input-group input, 
+.input-group textarea, 
+.input-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: var(--btn-blue);
+    outline: none;
+    box-shadow: 0 0 8px rgba(78, 115, 223, 0.2);
+    transform: translateX(5px); /* Subtle shift on focus */
+}
+
+.post-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--btn-green);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.post-btn:hover {
+    background-color: #218838; /* Slightly darker green */
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+
+.form-control, .form-select {
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--btn-blue);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+h5.text-primary {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--btn-blue) !important;
+}
+
+
+/* 1. The Container: Keeps everything centered and same size */
+.mnc-logo-container {
+  height: 100px; /* Fixed height so all cards look equal */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+/* 2. The Logo (Icon or Image) */
+.mnc-logo-container i {
+  font-size: 4rem; /* Adjust icon size */
+  transition: transform 0.3s ease;
+  color: #0d6efd; /* Brand primary color */
+}
+
+.mnc-logo-container img {
+  max-height: 100%;
+  max-width: 80%;
+  object-fit: contain; /* Prevents stretching */
+  transition: transform 0.3s ease;
+}
+
+/* 3. The Hover Effect: Only scale the logo slightly */
+.mnc-card:hover .mnc-logo-container i,
+.mnc-card:hover .mnc-logo-container img {
+  transform: scale(1.1); /* Subtle zoom inward */
+}
+
+/* 4. Smooth Card Lift */
+.mnc-card {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.mnc-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-color: #0d6efd;
+}
+
+/* --- Companies Page Styles --- */
+
+.mnc-card {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    z-index: 1;
+}
+
+/* The Lift and Shadow Effect */
+.mnc-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12) !important;
+    border-color: #0d6efd !important;
+}
+
+/* Logo Container - Keeps the layout stable */
+.mnc-logo-container {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.mnc-card:hover .mnc-logo-container {
+    background-color: #eef4ff; /* Subtle blue tint on hover */
+}
+
+/* The Icon - Scales nicely without stretching */
+.company-icon-large {
+    font-size: 4.5rem;
+    color: #0d6efd;
+    transition: transform 0.4s ease;
+}
+
+.mnc-card:hover .company-icon-large {
+    transform: scale(1.1); /* Subtle zoom */
+}
+
+/* Role Pills */
+.role-pill {
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 50px;
+    margin: 4px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.mnc-card:hover .role-pill {
+    background: #ffffff;
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+/* Explore Button Animation */
+.mnc-card .btn-primary {
+    border: none;
+    background: #0d6efd;
+    transition: all 0.3s ease;
+}
+
+.mnc-card:hover .btn-primary {
+    background: #0052cc;
+    transform: scale(1.02);
+}
+
+/* --- Login/Register Animated Styles --- */
+
+/* Page Background */
+.auth-page-bg {
+    background: linear-gradient(135deg, #e0f2ff 0%, #ffffff 100%);
+    padding-top: 100px; /* Offset for fixed navbar */
+}
+
+/* The Unified Card Structure */
+.auth-card {
+    max-width: 850px;
+    width: 90%;
+    min-height: 500px;
+}
+
+/* Animate input borders on focus */
+.input-animated input {
+    transition: all 0.3s ease-in-out;
+    border: 1px solid #e2e8f0;
+}
+
+.input-animated input:focus {
+    transform: translateY(-2px); /* Slight lift */
+    border-color: #0d6efd;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.15); /* Blue glow */
+}
+
+/* Register button specific hover */
+.btn-success {
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3);
+}
+
+/* Custom delays if Animate.css defaults feel too slow */
+.animate__delay-1s { animation-delay: 0.2s; }
+.animate__delay-2s { animation-delay: 0.4s; }
+.animate__delay-3s { animation-delay: 0.6s; }
+
+.auth-card {
+    transition: transform 0.3s ease;
+    max-width: 450px; /* Keeps the register form centered and tight */
+}
+
+/* Hover effect for the whole card */
+.auth-card:hover {
+    transform: scale(1.01);
+}
+
+/* Glow effect for inputs when typing */
+.auth-card input:focus {
+    box-shadow: 0 0 15px rgba(13, 110, 253, 0.2);
+    border-color: #0d6efd;
+    transform: translateX(5px); /* Subtle shift when active */
+    transition: all 0.3s ease;
+}
+
+/* Container for the whole Auth section */
+.auth-page-bg {
+    background: #f8f9fa; /* Light grey background */
+    min-height: calc(100vh - 70px); /* Subtracts Navbar height to prevent scroll */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    margin-top: 70px; /* Adjust based on your Navbar height */
+}
+
+/* Fix the Auth Card Alignment */
+.auth-card {
+    max-width: 900px;
+    width: 95%;
+    border: none !important;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    overflow: hidden; /* Keeps corners rounded with the left blue panel */
+}
+
+/* Ensure the left blue panel and right form match height */
+.auth-card .row {
+    margin: 0;
+    display: flex;
+    align-items: stretch; /* Forces both columns to be equal height */
+}
+
+.auth-card .col-md-5, 
+.auth-card .col-md-7 {
+    padding: 3rem !important; /* Balanced padding */
+}
+
+/* Mobile Tweak: Remove blue panel height on small screens */
+@media (max-width: 768px) {
+    .auth-page-bg {
+        margin-top: 60px;
+        padding: 20px 0;
+    }
+}
+
+/* Centering the Auth Pages */
+.auth-page-bg {
+    background: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px; /* Space for Navbar */
+}
+
+/* Auth Card Styles */
+.auth-card {
+    max-width: 850px;
+    width: 100%;
+    border: none !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+
+/* Make both columns same height */
+.auth-card .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+/* Left side panel centering */
+.auth-side-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+}
+
+/* Input Improvements */
+.auth-card .form-control {
+    padding: 10px 20px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.auth-card .form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.1);
+    transform: translateX(3px);
+}
+
+/* Small screen adjustments */
+@media (max-width: 768px) {
+    .auth-page-bg {
+        padding: 100px 10px;
+    }
+}
+
+/* Password Validation UI */
+.form-control.border-danger {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8;
+}
+
+.btn:disabled {
+    background-color: #a5d6a7 !important;
+    border-color: #a5d6a7 !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Auth side panel alignment fix */
+.auth-side-panel {
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ensure the card is perfectly centered and fixed navbar gap */
+.auth-page-bg {
+    padding-top: 100px;
+    padding-bottom: 40px;
+    background-color: #f4f7f6;
+}
+
+.auth-page-bg {
+    background: #f4f7f6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 40px; /* Offset for Navbar */
+}
+
+.auth-card {
+    max-width: 850px;
+    width: 100%;
+    border: none !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+
+.auth-card .row {
+    display: flex;
+    align-items: stretch;
+}
+
+.auth-side-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-control.border-danger {
+    border-color: #dc3545 !important;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Updated Logout Button Colors */
+.btn-logout-theme {
+    background: transparent;
+    color: #555; /* Matches your 'Home' and 'Companies' link color */
+    border: 1px solid #ddd; /* Subtle light border */
+    padding: 6px 18px;
+    border-radius: 50px; /* Perfect pill shape */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+}
+
+/* Hover State */
+.btn-logout-theme:hover {
+    background-color: #333; /* Dark professional hover */
+    color: #fff; /* White text on hover */
+    border-color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* This makes the card a flex container where both sides stretch to match */
+.login-glass-card {
+    display: flex;
+    flex-wrap: wrap; 
+    align-items: stretch; /* Forces equal height */
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.side-panel-fix {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%) !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%; /* Ensures background fills the side */
+}
+
+/* Page Wrapper with Animated Background */
+.login-full-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2f5;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    padding: 20px;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Card Styling */
+.login-main-card {
+    background: #fff;
+    width: 100%;
+    max-width: 1000px;
+    height: 600px; /* Fixed height for consistency */
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    display: flex;
+}
+
+/* LEFT PANEL: The Fix for Alignment */
+.side-branding-panel {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%) !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: relative;
+}
+
+.branding-inner {
+    text-align: center;
+    padding: 40px;
+}
+
+.icon-box-modern {
+    background: rgba(255, 255, 255, 0.1);
+    width: 100px;
+    height: 100px;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: white;
+}
+
+/* Form Styling */
+.input-field-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-field-modern i {
+    position: absolute;
+    left: 20px;
+    color: #a0aec0;
+    transition: 0.3s;
+}
+
+.input-field-modern input {
+    width: 100%;
+    padding: 15px 15px 15px 55px;
+    border: 2px solid #edf2f7;
+    border-radius: 15px;
+    outline: none;
+    background: #f8fafc;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.input-field-modern input:focus {
+    border-color: #2c3e50;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(44, 62, 80, 0.1);
+}
+
+.input-field-modern input:focus + i {
+    color: #2c3e50;
+}
+
+/* Button Animation */
+.login-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: #212529;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.login-submit-btn:hover {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* Branding Dots Decoration */
+.branding-dots span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    margin: 20px 5px;
+}
+
+/* Background & Wrapper */
+.login-full-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    padding: 20px;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Card Styling */
+.login-main-card {
+    background: #fff;
+    width: 100%;
+    max-width: 1000px;
+    height: 620px; /* Consistent fixed height */
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    display: flex;
+}
+
+/* Branding Side Panel - Charcoal */
+.side-branding-panel {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%) !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.branding-inner {
+    text-align: center;
+    padding: 40px;
+}
+
+.icon-box-modern {
+    background: rgba(255, 255, 255, 0.1);
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: white;
+}
+
+/* Inputs & Icons */
+.input-field-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-field-modern i {
+    position: absolute;
+    left: 20px;
+    color: #a0aec0;
+    transition: 0.3s;
+}
+
+.input-field-modern input {
+    width: 100%;
+    padding: 12px 15px 12px 50px;
+    border: 2px solid #edf2f7;
+    border-radius: 15px;
+    outline: none;
+    background: #f8fafc;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.input-field-modern input:focus {
+    border-color: #2c3e50;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(44, 62, 80, 0.1);
+}
+
+/* Red border on validation error */
+.input-field-modern input.border-danger {
+    border-color: #dc3545 !important;
+}
+
+/* Submit Button */
+.login-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #212529;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.4s;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.login-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.branding-dots span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    margin: 20px 5px;
+}
+
+/* Apply Page Specific Styling */
+.apply-page-wrapper {
+    background-color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 80px; /* Space for Navbar */
+}
+
+.apply-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%) !important;
+    border-bottom: 5px solid #2563eb;
+}
+
+.input-group-modern .form-control, 
+.input-group-modern .form-select {
+    border: 2px solid #edf2f7;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.input-group-modern .form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    background-color: #fff;
+}
+
+.apply-submit-btn {
+    background: #212529;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.4s;
+    text-transform: uppercase;
+}
+
+.apply-submit-btn:hover {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.rounded-4 {
+    border-radius: 25px !important;
+}
+
+/* Application Status Colors */
+.status-badge {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #92400e; /* Dark Amber */
+}
+
+.status-interview {
+    background-color: #dbeafe;
+    color: #1e40af; /* Dark Blue */
+}
+
+.status-selected {
+    background-color: #dcfce7;
+    color: #166534; /* Dark Green */
+}
+
+.apply-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apply-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Real Application Portfolio Wrapper */
+.portfolio-page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f7f6; /* Professional off-white/grey */
+    padding: 20px;
+    padding-top: 100px; /* Space for Navbar */
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Portfolio Header Card (Animated Down) */
+.portfolio-card-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #000000 100%) !important;
+    border-radius: 24px;
+    margin-bottom: 30px;
+    border: none;
+    overflow: hidden;
+}
+
+.portfolio-card-header h1 {
+    letter-spacing: -1px;
+}
+
+/* Glassmorphism Content Cards */
+.portfolio-content-card {
+    background: #fff;
+    border-radius: 24px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.portfolio-content-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* Branding & Form Styling (Shared with Login) */
+.form-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.real-app-card {
+    max-width: 1100px;
+}
+
+/* Premium Developer Icon */
+.branding-inner.p-4 i {
+    color: #2c3e50;
+    font-weight: 900;
+}
+
+/* Floating Input Styling (Shared with Login) */
+.custom-floating input, .custom-floating textarea, .custom-floating select {
+    border: none;
+    border-bottom: 2px solid #eee;
+    border-radius: 0;
+    padding: 10px 0;
+    box-shadow: none;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.custom-floating input:focus, .custom-floating textarea:focus, .custom-floating select:focus {
+    border-color: #2c3e50;
+    background: transparent;
+}
+
+/* Status Badge Colors (Shared with History) */
+.badge.bg-primary.p-3.rounded-pill {
+    background-color: #2563eb !important;
+}
+
+/* Professional Link Styles */
+.auth-link {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.auth-link:hover {
+    color: #1a41a3;
+    text-decoration: underline;
+}
+
+/* Submit Button Animation (Shared with Login) */
+.login-btn.real-app-btn {
+    background: #212529;
+    color: white;
+    border-radius: 50px;
+    transition: all 0.4s;
+}
+
+.login-btn.real-app-btn:hover {
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.suggestions-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 10px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:hover {
+  background-color: #f5f5f5;
+}
