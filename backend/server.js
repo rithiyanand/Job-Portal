@@ -16,7 +16,7 @@ const { protect } = require("./middleware/authMiddleware");
 
 app.use("/api/auth", authRoutes);
 
-const jobRoutes = require("./routes/JobRoutes"); // ✅ ADD THIS
+const JobRoutes = require("./routes/JobRoutes"); // ✅ ADD THIS
 
 app.use("/api/jobs", JobRoutes); // ✅ ADD THIS
 
