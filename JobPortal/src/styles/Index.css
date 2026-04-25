@@ -2014,3 +2014,66 @@ h5.text-primary {
 .card:hover {
   transform: translateY(-5px);
 }
+
+@media (max-width: 768px) {
+  /* 1. Force the box to push content down */
+  .modern-search-box {
+    position: relative !important; /* This is the most important fix */
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 90% !important;
+    margin: 20px auto !important; /* Adds space around the box */
+    height: auto !important;
+    padding: 20px !important;
+    gap: 15px !important;
+    z-index: 10;
+  }
+
+  /* 2. Ensure the parent (Hero Section) expands to fit the search box */
+  .hero-section {
+    height: auto !important;
+    min-height: 400px; /* Adjust based on your design */
+    padding-bottom: 40px !important;
+    display: block !important; /* Ensure it's not a restricted flex container */
+  }
+
+  /* 3. Standardize internal element widths */
+  .search-input-wrapper,
+  .search-select,
+  .search-location,
+  .search-btn {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  /* 4. Clean up the Location input specifically */
+  .search-location {
+    display: flex !important;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0 10px;
+  }
+
+  .search-location input {
+    width: 100% !important;
+    height: 45px !important;
+    border: none !important;
+    padding-left: 10px !important;
+  }
+
+  /* 5. Fix the Button overlaps */
+  .search-btn {
+    height: 50px !important;
+    background-color: #5a81e3 !important; /* Matches your screenshot blue */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+}
