@@ -16,6 +16,10 @@ const { protect } = require("./middleware/authMiddleware");
 
 app.use("/api/auth", authRoutes);
 
+const jobRoutes = require("./routes/jobRoutes"); // ✅ ADD THIS
+
+app.use("/api/jobs", jobRoutes); // ✅ ADD THIS
+
 
 
 // 2. MongoDB Connection

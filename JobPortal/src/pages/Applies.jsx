@@ -53,7 +53,7 @@ const Applies = () => {
           {loading ? (
              <div className="text-center py-5">
                <div className="spinner-border text-primary" role="status"></div>
-               <h4 className="mt-3 text-muted">Syncing with MongoDB...</h4>
+               <h4 className="mt-3 text-muted">just a moment  </h4>
              </div>
           ) : applicationHistory.length === 0 ? (
             <div className="text-center py-5 animate__animated animate__fadeInUp">
